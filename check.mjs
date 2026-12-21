@@ -76,12 +76,13 @@ function judge(claim, line) {
   const qualifier = missing.find(w=>['if','unless','only','except','premium','approved','unused','provided','business','receipt','until','after','before','within','without','non','up','least','under','over'].includes(w));
   if (qualifier) return ['review','The claim leaves out a possible restriction (“'+qualifier+'”). Check eligibility and scope.'];
   const extra = [...claim.terms].filter(w=>!line.terms.has(w));
+  const overlap = [...claim.terms].filter(w=>line.terms.has(w) && topic(w));
+  // An intact policy sentence followed by an extra promise has a supported part.
+  if (overlap.length>=2 && a.join(' ').startsWith(p.join(' ')+' '))
+    return ['partially_supported','The answer adds details beyond the matching policy statement.'];
   if (extra.some(w=>['always','guarantee','will','must','all','every','automatically'].includes(w)))
     return ['unsupported','The policy does not establish the stronger promise or scope.'];
   if (!extra.length) return ['review','Matching words can hide a changed relationship or a missing detail.'];
-  const overlap = [...claim.terms].filter(w=>line.terms.has(w) && topic(w));
-  if (overlap.length>=2 && a.join(' ').startsWith(p.join(' ')+' '))
-    return ['partially_supported','The answer adds details beyond the matching policy statement.'];
   return ['unsupported','The nearest sentence does not establish the whole claim.'];
 }
 
