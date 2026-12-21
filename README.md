@@ -1,5 +1,7 @@
 # GroundLens
 
+[Try the live checker](https://harshilrajyaguru.github.io/groundlens/) · [Explore 32 cases](https://harshilrajyaguru.github.io/groundlens/#lab) · [Compare results](https://harshilrajyaguru.github.io/groundlens/#evaluation)
+
 Check each claim in an AI support answer against a policy. Expand a verdict to inspect the closest sentence and the reason for the decision.
 
 ## Try it
@@ -36,6 +38,8 @@ To run the website locally, use `python -m http.server 4173 --bind 127.0.0.1 --d
 | Review | Trials last 14. |
 
 The browser downloads the optional model and runtime from Hugging Face and jsDelivr on demand. No policy or answer is sent to an inference API. Pairs over 512 tokens are skipped. The default checker still works if downloads fail.
+
+When a correct refund deadline was followed by “and are approved automatically”, an early rule rejected the entire sentence. The checker now recognizes an intact policy prefix before looking for a stronger promise. The original five examples run through both implementations to catch regressions.
 
 ## Checks and findings
 

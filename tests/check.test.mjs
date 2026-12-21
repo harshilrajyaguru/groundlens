@@ -7,6 +7,16 @@ import {cases,scenarios} from '../dist/cases.mjs';
 import {tokenize} from '../dist/model.mjs';
 
 const results=JSON.parse(readFileSync(new URL('../dist/results.json',import.meta.url)));
+test('the original policy examples work in both implementations',()=>{
+  const policy=readFileSync('examples/policy.txt','utf8');
+  for(const [name,expected] of Object.entries({
+    supported:['supported','supported'],unsupported:['unsupported'],
+    in_between:['partially_supported'],contradicted:['contradicted'],off_topic:['unsupported']
+  })){
+    const answer=readFileSync('examples/answers/'+name+'.txt','utf8');
+    assert.deepEqual(check(policy,answer).claims.map(c=>c.verdict),expected);
+  }
+});
 test('saved evaluation matches the current policies, labels and rule predictions',()=>{
   assert.equal(cases.length,results.length);
   cases.forEach((item,i)=>{
