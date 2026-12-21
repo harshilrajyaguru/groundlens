@@ -129,3 +129,65 @@ textarea{height:174px;line-height:1.55;padding:4px 15px 12px}
   .scroll td:not(:first-child):before{content:attr(data-label);font-size:.87rem;color:var(--muted)}
   #scores button{min-width:0}
 }
+
+/* The example starts with the customer question and an already checked reply. */
+.ticket,.customer,.switch,.outcome,#result,.guideActions,.manualbar{display:flex;align-items:center;gap:12px}
+.ticket,.manualbar,.guideActions{justify-content:space-between}
+.ticket{padding:22px 24px;gap:22px}
+.customer{align-items:flex-start;gap:14px}
+.customer svg{width:38px;height:38px;color:var(--teal);background:#e1f4ed;padding:8px;border-radius:50%}
+.customer small{font-size:.76rem;font-weight:650;letter-spacing:1.2px;color:var(--teal)}
+.customer h2{margin-top:5px;font:600 1.15rem/1.45 "Segoe UI",Arial,sans-serif;letter-spacing:-.2px}
+.switch{background:#edf2f1;padding:4px;gap:0;border-radius:9px;flex:none}
+.switch button{justify-content:center;padding:0 15px;border-radius:6px;font-size:.89rem;min-height:35px}
+.switch button[aria-pressed=true]{color:var(--ink);background:white;box-shadow:0 1px 4px #122a2a20}
+.outcome{padding:13px 24px;gap:18px;background:#fff6e4;color:#714411;flex-wrap:wrap}
+#result{gap:8px}
+#example:has(#corrected[aria-pressed=true]) .outcome{background:#e1f6ed;color:#066548}
+#change{font-size:.94rem}
+#example .columns{border-radius:0;border:0;border-bottom:1px solid var(--line);background:#f8faf9}
+#example .controls{padding:16px 22px}
+#example summary{align-items:center}
+#demoRows .claim{padding-block:21px}
+.claim:has(.contradicted) mark{background:#ffdad8;color:#8f1e2b;border-radius:3px;padding:1px 3px;font-weight:650}
+.claim .source mark{background:#cff1e2;color:#065e4c}
+#manual .sample{align-self:center}
+.manualbar{margin-bottom:14px;flex-wrap:wrap}
+
+#manual .select svg{left:12px}
+dialog{width:min(94%,820px)}
+.flow{padding:0;display:grid;grid-template-columns:repeat(3,1fr);list-style:none;gap:24px;margin:22px 0 26px}
+.flow li{position:relative}
+.flow li+li:before{content:'';position:absolute;width:8px;height:8px;border:solid #6c938c;border-width:2px 2px 0 0;transform:rotate(45deg);top:54px;left:-18px}
+.flow svg{width:100%;display:block;height:120px;background:#eff6f4;border-radius:9px;margin-bottom:13px}
+.flow text{font:bold 14px "Segoe UI",Arial,sans-serif;text-anchor:middle}
+.flow p{font-size:.94rem;margin:4px 0 0}
+.guideActions{border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:1000px){
+  .ticket{padding:17px;gap:12px}
+  .customer h2{font-size:1.05rem}
+  .outcome{gap:4px 18px;padding:12px 17px}
+  #demoRows .claim{padding-block:16px}
+  .headline h1{font-size:2.3rem}
+  .headline .primary{flex:none}
+}
+@media(max-width:790px){
+  .ticket{align-items:flex-start;flex-direction:column}
+  .customer svg{display:none}
+  .switch{width:100%}.switch button{flex:1;padding:0 4px}
+  #example .controls{padding:12px;flex-wrap:wrap;gap:6px}
+  #example .controls button{font-size:.84rem}
+  #editDemo svg{display:none}
+  #change{font-size:.89rem}
+  .flow{grid-template-columns:1fr;gap:14px}
+  .flow li{display:flex;gap:14px;align-items:center}
+  .flow svg{width:36%;height:auto;margin:0}
+  .flow li+li:before{display:none}
+  dialog{padding:18px}
+  .guideActions{flex-wrap:wrap}
+  #example .columns{display:none}
+  #demoRows .claim{gap:7px}
+  #example .controls .primary{margin-left:auto}
+  .manualbar .sample small{display:none}
+  .manualbar #backDemo svg{display:none}
+}

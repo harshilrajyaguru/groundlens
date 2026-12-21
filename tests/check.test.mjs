@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {check, splitClaims, combine} from '../dist/check.mjs';
 import {cases,scenarios} from '../dist/cases.mjs';
+import {refundExample,revisedExample} from '../dist/demo.mjs';
 import {tokenize} from '../dist/model.mjs';
 
 const results=JSON.parse(readFileSync(new URL('../dist/results.json',import.meta.url)));
@@ -84,4 +85,14 @@ test('WordPiece handles subwords and unknown tokens',()=>{
 test('default CLI returns usable JSON',()=>{
   const result=JSON.parse(execFileSync(process.execPath,['cli.mjs']));
   assert.deepEqual(result.claims.map(c=>c.verdict),['supported','contradicted','unsupported']);
+});
+
+test('the quick demo runs both replies against the same refund policy',()=>{
+  assert.equal(refundExample.reference,revisedExample.reference);
+  const {claims}=check(refundExample.reference,refundExample.answer);
+  assert.deepEqual(claims.map(c=>c.verdict),['contradicted','supported','unsupported']);
+  assert.match(claims[0].reason,/30 days/);
+  assert.equal(claims[2].evidence,null);
+  const revised=check(revisedExample.reference,revisedExample.answer);
+  assert.deepEqual(revised.claims.map(c=>c.verdict),['supported','supported']);
 });

@@ -2,7 +2,11 @@
 
 [Try the live checker](https://harshilrajyaguru.github.io/groundlens/) · [Explore 32 cases](https://harshilrajyaguru.github.io/groundlens/#lab) · [Compare results](https://harshilrajyaguru.github.io/groundlens/#evaluation)
 
-Check each claim in an AI support answer against a policy. Expand a verdict to inspect the closest sentence and the reason for the decision.
+**Can this reply go to a customer?** [Open the checker](https://harshilrajyaguru.github.io/groundlens/) to see a draft that promises 60 days for refunds and a $10 voucher. The policy allows 30 days and says nothing about vouchers.
+
+- Choose **Corrected reply** to rerun the same checker on a second, prewritten draft. Expand any row for the reason.
+- Choose **Edit this example** to experiment, or **Check my own text** to paste a reference and a reply. Select **Check reply** to see the evidence for each claim.
+- **How it works** shows the three steps with illustrations.
 
 ## Try it
 
@@ -20,7 +24,7 @@ node cli.mjs examples/policy.txt examples/answers/in_between.txt
 
 To run the website locally, use `python -m http.server 4173 --bind 127.0.0.1 --directory dist` and open [localhost](http://127.0.0.1:4173). The files in `dist/` are the editable source. There is no build step.
 
-**Try a one-word change.** Open Returns & refunds. Expand “Shipping fees are refundable.” The source says “Shipping fees are not refundable.” Add “not” in the answer, run Check claims and compare. In Check settings you can select required facts by pasting exact policy sentences. A contradiction cannot satisfy a requirement.
+**Try a one-word change.** Under **Check my own text**, load **Returns & refunds**. Expand “Shipping fees are refundable.” The source says “Shipping fees are not refundable.” Add “not” in the answer, select **Check reply** and compare. In Check settings you can select required facts by pasting exact policy sentences. A contradiction cannot satisfy a requirement.
 
 ## Decision process
 

@@ -1,10 +1,15 @@
+import {refundExample,revisedExample} from './demo.mjs';
 import {scenarios,cases} from './cases.mjs';
-import {check,combine} from './check.mjs?v=3';
+import {check,combine} from './check.mjs?v=4';
 import {loadModel} from './model.mjs';
 
 const $=id=>document.getElementById(id);
 const names={supported:'Supported',contradicted:'Contradicted',partially_supported:'Partial',unsupported:'Unsupported',review:'Review'};
 const icons={
+  plus:'M12 5v14M5 12h14',
+  edit:'M4 16 16 4l4 4-12 12H4ZM13 7l4 4',
+  tick:'M5 12l5 5L20 6',
+  warn:'M12 3 2 21h20ZM12 10v4m0 3v.1',
   chat:'M4 4h16v13H9l-5 4ZM8 9h8m-8 4h5',
   scan:'M8 3H4v5m12-5h4v5M4 16v5h4m12-5v5h-4M3 12h18',
   lab:'M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',
@@ -47,8 +52,16 @@ function load(item){
   invalidate();
   if(item.answer) analyze();
 }
+function showExample(visible){
+  $('example').hidden=!visible;
+  $('manual').hidden=visible;
+  $('custom').hidden=!visible;
+  location.hash='analyze';
+  window.scrollTo(0,0);
+}
 function edit(item){
-  load(item);location.hash='analyze';window.scrollTo(0,0);
+  showExample(false);
+  load(item);
 }
 $('scenario').add(new Option('Custom text','-1'));
 scenarios.forEach((s,i)=>$('scenario').add(new Option(s.title,i)));
@@ -96,6 +109,61 @@ async function analyze(){
   }
 }
 $('run').onclick=()=>{analyze();($('report').hidden?$('notice'):$('report')).scrollIntoView({block:'nearest'});};
+// Keep the claim, its evidence and the underlying rule together in both views.
+function claimRow(c){
+  const row=el('details','','box'), summary=el('summary','','claim'), detail=el('div','','detail');
+  const text=el('span'), source=el('span','','source');
+  const conflict=c.verdict==='contradicted';
+  const added=c.verdict==='partially_supported';
+  for(const part of c.text.split(/(\b\w+\b)/g)){
+    const flag=(conflict||added)&&c.unmatched.includes(part.toLowerCase());
+    text.append(flag?el('mark',part):document.createTextNode(part));
+  }
+  for(const part of (c.evidence||'No matching policy sentence').split(/(\b(?:\d+|not|never|no)\b)/i)){
+    const flag=conflict && /^(?:\d+|not|never|no)$/i.test(part) &&
+      !c.text.toLowerCase().split(/\b/).includes(part.toLowerCase());
+    source.append(flag?el('mark',part):document.createTextNode(part));
+  }
+  summary.append(pill(c.verdict),text,source,icon('down'));
+  detail.append(el('p',c.reason));
+  if(c.model)detail.append(el('p','MobileBERT · '+names[c.model.label]+' · '+Math.round(c.model.score*100)+'% model score (uncalibrated)'));
+  row.append(summary,detail);
+  return row;
+}
+
+let corrected=false;
+function compare(useRevision){
+  corrected=useRevision;
+  const item=corrected?revisedExample:refundExample;
+  const {claims}=check(item.reference,item.answer);
+  const count=claims.filter(c=>c.verdict!=='supported').length;
+  $('original').setAttribute('aria-pressed',String(!corrected));
+  $('corrected').setAttribute('aria-pressed',String(corrected));
+  $('result').textContent=count?count+' of '+claims.length+' claims need attention':claims.length+' of '+claims.length+' claims supported';
+  $('result').prepend(icon(count?'warn':'tick'));
+  $('change').textContent=corrected?'The deadline matches and the voucher promise is gone.':'The policy allows 30 days and makes no mention of a voucher.';
+  $('swap').textContent=corrected?'Compare with AI draft':'Try the corrected reply';
+  $('demoRows').replaceChildren(...claims.map(claimRow));
+}
+$('original').onclick=()=>compare(false);
+$('corrected').onclick=()=>compare(true);
+$('swap').onclick=()=>compare(!corrected);
+$('editDemo').onclick=()=>{
+  edit(corrected?revisedExample:refundExample);
+  $('answer').focus({preventScroll:true});
+};
+$('custom').onclick=()=>{
+  showExample(false);
+  $('reference').focus({preventScroll:true});
+};
+$('backDemo').onclick=()=>{
+  showExample(true);
+  $('custom').textContent=$('reference').value||$('answer').value?'Resume my check':'Check my own text';
+  $('custom').prepend(icon('plus'));
+};
+$('guideDemo').onclick=()=>{$('close').click();compare(false);$('backDemo').click();};
+$('guideCustom').onclick=()=>{$('close').click();$('custom').click();};
+
 function render(filter='all'){
   const {claims,missing}=report;
   $('report').hidden=false;
@@ -109,16 +177,7 @@ function render(filter='all'){
     b.onclick=()=>render(v);$('filters').append(b);
   }
   for(const c of claims.filter(c=>filter==='all'||filter===c.verdict)){
-    const row=el('details','','box'), summary=el('summary','','claim'), detail=el('div','','detail');
-    const text=el('span');
-    for(const part of c.text.split(/(\b\w+\b)/g))
-      text.append(c.unmatched.includes(part.toLowerCase())?el('mark',part):document.createTextNode(part));
-    summary.append(pill(c.verdict),text,el('span',c.evidence||'No relevant sentence','source'),icon('down'));
-    detail.append(el('p',c.reason));
-
-    if(c.unmatched.length)detail.append(el('small','Unmatched terms after normalization · '+c.unmatched.join(', ')));
-    if(c.model)detail.append(el('p','MobileBERT · '+names[c.model.label]+' · '+Math.round(c.model.score*100)+'% model score (uncalibrated)'));
-    row.append(summary,detail);$('rows').append(row);
+    $('rows').append(claimRow(c));
   }
   if(missing.length){
     const box=el('div','','box');box.append(el('h3','Missing required facts'));
@@ -179,5 +238,5 @@ function route(){
   }
   window.scrollTo(0,0);
 }
-window.onhashchange=route;route();load(scenarios[0]);
+window.onhashchange=route;route();load({});compare(false);
 evaluation().catch(()=>$('scores').textContent='Could not load saved results. Open through the local web server or the live site.');

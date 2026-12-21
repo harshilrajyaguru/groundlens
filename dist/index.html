@@ -3,27 +3,47 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GroundLens · Claim checker</title>
-<link rel="stylesheet" href="./style.css?v=3">
-<script type="module" src="./app.mjs?v=3"></script>
+<link rel="stylesheet" href="./style.css?v=4">
+<script type="module" src="./app.mjs?v=4"></script>
 </head>
 <body>
 <header><div class="wrap top">
 <a class="brand" href="#analyze"><svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true"><circle cx="15" cy="18" r="12" stroke="#22b298" stroke-width="4"/><circle cx="24" cy="21" r="12" stroke="#103d38" stroke-width="4"/><path d="m32 30 6 6" stroke="#103d38" stroke-width="4"/></svg>GroundLens</a>
-<nav><a href="#analyze" data-icon="scan">Analyze</a><a href="#lab" data-icon="lab">Challenge Lab</a><a href="#evaluation" data-icon="chart">Evaluation</a></nav>
+<nav><a href="#analyze" data-icon="scan">Checker</a><a href="#lab" data-icon="lab">Challenge Lab</a><a href="#evaluation" data-icon="chart">Evaluation</a></nav>
 <button id="help" class="plain" data-icon="help">How it works</button>
 </div></header>
 <main class="wrap">
 <section id="analyze">
-<div class="headline"><div><h1>Claim review</h1><p>Check each statement in an AI answer against the original policy.</p></div>
-<div class="sample"><small>Example</small><label class="select" data-icon="layers"><select id="scenario" aria-label="Load example"></select></label></div></div>
+<div class="headline">
+  <div><h1>Check an AI reply</h1><p>Spot mistakes in a customer support reply before you send it.</p></div>
+  <button id="custom" class="primary" data-icon="plus">Check my own text</button>
+</div>
+<section id="example" class="workspace" aria-label="Worked refund example">
+  <div class="ticket">
+    <div class="customer" data-icon="chat"><div><small>EXAMPLE · CUSTOMER QUESTION</small>
+      <h2>How long do I have to request a refund, and what do I need?</h2></div></div>
+    <div class="switch" role="group" aria-label="Compare example replies">
+      <button id="original" aria-pressed="true">AI draft</button>
+      <button id="corrected" aria-pressed="false">Corrected reply</button>
+    </div>
+  </div>
+  <div class="outcome" aria-live="polite"><strong id="result"></strong><span id="change"></span></div>
+  <div class="columns"><span>Verdict</span><span>Reply to the customer</span><span>Refund policy</span></div>
+  <div id="demoRows"></div>
+  <div class="controls"><button class="plain" id="editDemo" data-icon="edit">Edit this example</button>
+    <button class="primary" id="swap">Try the corrected reply</button></div>
+</section>
+<div id="manual" hidden>
+<div class="manualbar"><div class="sample"><small>Load example</small><label class="select" data-icon="layers"><select id="scenario" aria-label="Load example"></select></label></div>
+<button id="backDemo" data-icon="layers">View quick demo</button></div>
 <div class="workspace"><div class="grid">
 <div class="editor"><div class="label"><label for="reference" data-icon="file">Reference policy</label><span id="referenceCount"></span></div>
 <textarea id="reference" maxlength="18000" placeholder="Paste the policy or source document here…" spellcheck="false"></textarea></div>
-<div class="editor"><div class="label"><label for="answer" data-icon="chat">AI answer</label><span id="answerCount"></span></div>
+<div class="editor"><div class="label"><label for="answer" data-icon="chat">AI reply</label><span id="answerCount"></span></div>
 <textarea id="answer" maxlength="5000" placeholder="Paste the AI response here…" spellcheck="false"></textarea></div>
 </div>
 <div class="controls"><div class="options"><button id="settings" class="plain" data-icon="sliders" aria-expanded="false">Check settings</button><span id="mode"></span></div>
-<div class="actions"><button id="clear" class="plain">Clear</button><button class="primary" id="run" data-icon="scan">Check claims</button></div></div>
+<div class="actions"><button id="clear" class="plain">Clear</button><button class="primary" id="run" data-icon="scan">Check reply</button></div></div>
 <div id="config" hidden>
 <label for="required">Required facts <small>Optional · one policy sentence per line</small></label>
 <textarea id="required" rows="2" maxlength="3000" placeholder="Paste exact policy sentences that the answer must cover."></textarea>
@@ -34,13 +54,51 @@
 <div class="reporttitle"><h2>Findings <span id="total"></span></h2><button id="download" data-icon="download" class="plain">Export JSON</button></div>
 <div id="filters"></div><div class="columns"><span>Verdict</span><span>Answer claim</span><span>Closest policy sentence</span></div><div id="rows"></div><div id="missing"></div>
 </section>
+</div>
 </section>
 <section id="lab" hidden><h1>Challenge Lab</h1><p>Explore small wording changes that alter a claim. Open any example to edit and rerun it.</p><div id="library"></div></section>
 <section id="evaluation" hidden><h1>Evaluation</h1><p>Compare four approaches on 32 hand-labelled English claims across three policies.</p><div id="scores"></div></section>
 </main><footer class="wrap"><span data-icon="lock">Text stays in your browser</span><a href="https://github.com/harshilrajyaguru/groundlens">View source on GitHub</a></footer>
-<dialog><button id="close" class="plain" aria-label="Close">×</button><h2>How it works</h2>
-<p>GroundLens splits the answer into claims, finds a nearby policy sentence using shared terms, then checks numbers, negation and restrictions.</p>
-<p><b>Supported</b> means the normalized wording matches. <b>Partial</b> flags an added detail. <b>Contradicted</b> flags a likely conflict. <b>Unsupported</b> means there is too little evidence. <b>Review</b> flags possible changes in scope or meaning.</p>
-<p>In Check settings, paste required sentences to spot omissions or enable MobileBERT to flag strong disagreements. The model can miss negation and numbers. Verify the cited text before acting.</p>
+<dialog aria-labelledby="guideTitle">
+<button id="close" class="plain" aria-label="Close">×</button>
+<h2 id="guideTitle">How it works</h2>
+<ol class="flow">
+<li>
+<svg viewBox="0 0 200 116" aria-hidden="true">
+<path d="M27 17h80v88H27z" fill="white" stroke="#217366" stroke-width="2"/>
+<path d="M39 31h49M39 42h56M39 81h39M39 91h30" stroke="#a3c4ba" stroke-width="4"/>
+<rect x="36" y="51" width="59" height="23" rx="3" fill="#c7f2dc"/>
+<text x="65" y="67">30 days</text>
+<path d="M97 39q0-8 8-8h67q8 0 8 8v32q0 8-8 8h-10v12l-16-12h-41q-8 0-8-8Z" fill="#154d47"/>
+<text x="138" y="60" fill="white">60 days</text>
+</svg>
+<div><h3>Paste both texts</h3><p>Add the policy and the AI reply.</p></div>
+</li>
+<li>
+<svg viewBox="0 0 200 116" aria-hidden="true">
+<g fill="white" stroke="#96b9ae"><rect x="22" y="13" width="144" height="25" rx="5"/><rect x="22" y="83" width="144" height="22" rx="5"/></g>
+<path d="M34 25h67m8 0h28M34 94h40m8 0h32" stroke="#bad2cd" stroke-width="4"/>
+<rect x="22" y="45" width="144" height="30" rx="5" fill="white" stroke="#006958" stroke-width="2"/>
+<rect x="30" y="50" width="65" height="20" rx="3" fill="#ffe1dd"/>
+<text x="62" y="65">60 days</text>
+<circle cx="139" cy="51" r="23" fill="#fff" stroke="#154d47" stroke-width="4"/>
+<path d="m155 68 19 19" stroke="#154d47" stroke-width="7" stroke-linecap="round"/>
+<text x="139" y="56" fill="#006958">30</text>
+</svg>
+<div><h3>Check each claim</h3><p>GroundLens finds the closest policy sentence.</p></div>
+</li>
+<li>
+<svg viewBox="0 0 200 116" aria-hidden="true">
+<rect x="23" y="15" width="154" height="86" rx="7" fill="white" stroke="#96b9ae"/>
+<rect x="34" y="26" width="132" height="28" rx="4" fill="#ffe1dd"/>
+<text x="86" y="45" fill="#a62c39">60 days</text>
+<path d="M54 40h64m25-5 10 10m0-10-10 10" stroke="#a62c39" stroke-width="2"/>
+<rect x="34" y="62" width="132" height="28" rx="4" fill="#c7f2dc"/>
+<text x="86" y="81" fill="#006958">30 days</text><path d="m140 76 6 6 11-13" stroke="#006958" stroke-width="3" fill="none"/>
+</svg>
+<div><h3>Review the mismatch</h3><p>Correct the deadline and check the reply again.</p></div>
+</li>
+</ol>
+<div class="guideActions"><button id="guideDemo">See the example</button><button class="primary" id="guideCustom">Use the checker</button></div>
 </dialog>
 </body></html>
