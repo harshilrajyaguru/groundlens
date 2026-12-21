@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GroundLens · Claim checker</title>
-<link rel="stylesheet" href="./style.css">
-<script type="module" src="./app.mjs"></script>
+<link rel="stylesheet" href="./style.css?v=3">
+<script type="module" src="./app.mjs?v=3"></script>
 </head>
 <body>
 <header><div class="wrap top">
-<a class="brand" href="#analyze"><svg viewBox="0 0 36 36" width="35" height="35" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#6844ed"/><path d="M9 13v-3q0-1 1-1h4m8 0h4q1 0 1 1v3m0 10v3q0 1-1 1h-4m-8 0h-4q-1 0-1-1v-3m4-5 3.4 3.4 6.6-7" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>GroundLens</a>
+<a class="brand" href="#analyze"><svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true"><circle cx="15" cy="18" r="12" stroke="#22b298" stroke-width="4"/><circle cx="24" cy="21" r="12" stroke="#103d38" stroke-width="4"/><path d="m32 30 6 6" stroke="#103d38" stroke-width="4"/></svg>GroundLens</a>
 <nav><a href="#analyze" data-icon="scan">Analyze</a><a href="#lab" data-icon="lab">Challenge Lab</a><a href="#evaluation" data-icon="chart">Evaluation</a></nav>
 <button id="help" class="plain" data-icon="help">How it works</button>
 </div></header>
 <main class="wrap">
 <section id="analyze">
-<div class="headline"><div><h1>Claim checker</h1><p>Compare an AI answer with your policy to see which claims hold up.</p></div>
-<label class="select" data-icon="layers"><select id="scenario" aria-label="Load example"></select></label></div>
-<div class="grid">
+<div class="headline"><div><h1>Claim review</h1><p>Check each statement in an AI answer against the original policy.</p></div>
+<div class="sample"><small>Example</small><label class="select" data-icon="layers"><select id="scenario" aria-label="Load example"></select></label></div></div>
+<div class="workspace"><div class="grid">
 <div class="editor"><div class="label"><label for="reference" data-icon="file">Reference policy</label><span id="referenceCount"></span></div>
 <textarea id="reference" maxlength="18000" placeholder="Paste the policy or source document here…" spellcheck="false"></textarea></div>
-<div class="editor"><div class="label"><label for="answer" data-icon="spark">AI answer</label><span id="answerCount"></span></div>
+<div class="editor"><div class="label"><label for="answer" data-icon="chat">AI answer</label><span id="answerCount"></span></div>
 <textarea id="answer" maxlength="5000" placeholder="Paste the AI response here…" spellcheck="false"></textarea></div>
 </div>
 <div class="controls"><div class="options"><button id="settings" class="plain" data-icon="sliders" aria-expanded="false">Check settings</button><span id="mode"></span></div>
@@ -29,16 +29,15 @@
 <textarea id="required" rows="2" maxlength="3000" placeholder="Paste exact policy sentences that the answer must cover."></textarea>
 <label><input type="checkbox" id="neural"> Add a MobileBERT second opinion</label>
 <p>Downloads about 39 MB from Hugging Face and jsDelivr. Inference runs in your browser.</p></div>
-<p role="status" id="notice"></p>
+</div><p role="status" id="notice"></p>
 <section id="report" hidden>
-<div class="reporttitle"><h2>Analysis <span id="total"></span></h2><button id="download" data-icon="download" class="plain">Export JSON</button></div>
-<div id="filters"></div><div id="rows"></div><div id="missing"></div>
+<div class="reporttitle"><h2>Findings <span id="total"></span></h2><button id="download" data-icon="download" class="plain">Export JSON</button></div>
+<div id="filters"></div><div class="columns"><span>Verdict</span><span>Answer claim</span><span>Closest policy sentence</span></div><div id="rows"></div><div id="missing"></div>
 </section>
 </section>
 <section id="lab" hidden><h1>Challenge Lab</h1><p>Explore small wording changes that alter a claim. Open any example to edit and rerun it.</p><div id="library"></div></section>
 <section id="evaluation" hidden><h1>Evaluation</h1><p>Compare four approaches on 32 hand-labelled English claims across three policies.</p><div id="scores"></div></section>
-<footer data-icon="lock">Your text is processed in this browser.</footer>
-</main>
+</main><footer class="wrap"><span data-icon="lock">Text stays in your browser</span><a href="https://github.com/harshilrajyaguru/groundlens">View source on GitHub</a></footer>
 <dialog><button id="close" class="plain" aria-label="Close">×</button><h2>How it works</h2>
 <p>GroundLens splits the answer into claims, finds a nearby policy sentence using shared terms, then checks numbers, negation and restrictions.</p>
 <p><b>Supported</b> means the normalized wording matches. <b>Partial</b> flags an added detail. <b>Contradicted</b> flags a likely conflict. <b>Unsupported</b> means there is too little evidence. <b>Review</b> flags possible changes in scope or meaning.</p>

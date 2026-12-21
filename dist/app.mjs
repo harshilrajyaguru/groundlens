@@ -1,10 +1,11 @@
 import {scenarios,cases} from './cases.mjs';
-import {check,combine} from './check.mjs';
+import {check,combine} from './check.mjs?v=3';
 import {loadModel} from './model.mjs';
 
 const $=id=>document.getElementById(id);
 const names={supported:'Supported',contradicted:'Contradicted',partially_supported:'Partial',unsupported:'Unsupported',review:'Review'};
 const icons={
+  chat:'M4 4h16v13H9l-5 4ZM8 9h8m-8 4h5',
   scan:'M8 3H4v5m12-5h4v5M4 16v5h4m12-5v5h-4M3 12h18',
   lab:'M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',
   chart:'M4 4v16h17M9 15v-5m5 5V5m5 10v-3',
@@ -103,7 +104,7 @@ function render(filter='all'){
   for(const [v,title] of Object.entries({all:'All',...names})){
     const count=claims.filter(c=>v==='all'||c.verdict===v).length;
     if(!count)continue;
-    const b=el('button',title+'  '+count,v);
+    const b=el('button',title,v);b.append(el('span',count));
     b.setAttribute('aria-pressed',String(filter===v));
     b.onclick=()=>render(v);$('filters').append(b);
   }
@@ -112,15 +113,15 @@ function render(filter='all'){
     const text=el('span');
     for(const part of c.text.split(/(\b\w+\b)/g))
       text.append(c.unmatched.includes(part.toLowerCase())?el('mark',part):document.createTextNode(part));
-    summary.append(pill(c.verdict),text,icon('down'));
+    summary.append(pill(c.verdict),text,el('span',c.evidence||'No relevant sentence','source'),icon('down'));
     detail.append(el('p',c.reason));
-    if(c.evidence)detail.append(el('small','Closest policy sentence'),el('blockquote',c.evidence));
+
     if(c.unmatched.length)detail.append(el('small','Unmatched terms after normalization · '+c.unmatched.join(', ')));
     if(c.model)detail.append(el('p','MobileBERT · '+names[c.model.label]+' · '+Math.round(c.model.score*100)+'% model score (uncalibrated)'));
     row.append(summary,detail);$('rows').append(row);
   }
   if(missing.length){
-    const box=el('div','','box');box.append(el('h3','Required facts without a supported match'));
+    const box=el('div','','box');box.append(el('h3','Missing required facts'));
     for(const fact of missing)box.append(el('p',fact));
     $('missing').append(box);
   }
@@ -130,7 +131,11 @@ $('download').onclick=()=>{
   a.download='groundlens.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 for(const group of scenarios){
-  const box=el('div','','box');box.append(el('h3',group.title),el('blockquote',group.reference));
+  const box=el('details','','box');
+  box.open=group===scenarios[0];
+  const heading=el('summary',group.title);
+  heading.append(el('small',group.cases.length+' claims'),icon('down'));
+  box.append(heading,el('blockquote',group.reference));
   for(const item of cases.filter(c=>c.title===group.title)){
     const b=el('button',item.answer);b.append(pill(item.expected));b.onclick=()=>edit(item);box.append(b);
   }
@@ -141,7 +146,8 @@ function table(head,rows){
   for(const [i,row] of [head,...rows].entries()){
     const tr=el('tr');
     for(const value of row){
-      const cell=el(i?'td':'th');cell.append(value);tr.append(cell);
+      const cell=el(i?'td':'th');if(i)cell.dataset.label=head[tr.children.length];
+      cell.append(value);tr.append(cell);
     }
     t.append(tr);
   }
@@ -159,7 +165,7 @@ async function evaluation(){
     return [labels[i],results.filter(r=>r.expected===r[m]).length+' / '+results.length,pct(tp/predicted),pct(tp/pos),pct(2*tp/(predicted+pos))];
   }));
   $('scores').append(el('p','Saved development run. Precision and recall treat only Supported as positive. The model has three labels, so it cannot predict Partial or Review. This small set was used during development and does not estimate real-world accuracy.'));
-  $('scores').append(el('h2','Disagreements'));
+  $('scores').append(el('h2','Where predictions differ'));
   table(['Open claim','Expected',...labels],results.filter(r=>methods.some(m=>r[m]!==r.expected)).map(r=>{
     const b=el('button',r.answer);b.onclick=()=>edit(r);
     return [b,pill(r.expected),...methods.map(m=>pill(r[m]))];
