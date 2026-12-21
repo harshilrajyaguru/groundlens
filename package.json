@@ -1,0 +1,14 @@
+{
+  "name": "groundlens",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/check.test.mjs",
+    "start": "python -m http.server 4173 --bind 127.0.0.1 --directory dist"
+  },
+  "devDependencies": {
+    "onnxruntime-web": "1.20.1"
+  },
+  "dependencies": {
+    "groundlens": "file:"
+  }
+}

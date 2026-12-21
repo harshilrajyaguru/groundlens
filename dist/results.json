@@ -1,0 +1,322 @@
+[
+  {
+    "title": "Returns & refunds",
+    "reference": "Customers may request a refund within 30 days of purchase.\nA receipt is required for returns.\nShipping fees are not refundable.\nApproved refunds take 5 business days.",
+    "answer": "Customers can request a refund within 30 days of purchase.",
+    "expected": "supported",
+    "baseline": "partially_supported",
+    "rules": "supported",
+    "neural": "supported",
+    "hybrid": "supported"
+  },
+  {
+    "title": "Returns & refunds",
+    "reference": "Customers may request a refund within 30 days of purchase.\nA receipt is required for returns.\nShipping fees are not refundable.\nApproved refunds take 5 business days.",
+    "answer": "Shipping fees are refundable.",
+    "expected": "contradicted",
+    "baseline": "contradicted",
+    "rules": "contradicted",
+    "neural": "contradicted",
+    "hybrid": "contradicted"
+  },
+  {
+    "title": "Returns & refunds",
+    "reference": "Customers may request a refund within 30 days of purchase.\nA receipt is required for returns.\nShipping fees are not refundable.\nApproved refunds take 5 business days.",
+    "answer": "Approved refunds take 5 business days and include a bonus voucher.",
+    "expected": "partially_supported",
+    "baseline": "partially_supported",
+    "rules": "partially_supported",
+    "neural": "unsupported",
+    "hybrid": "partially_supported"
+  },
+  {
+    "title": "Returns & refunds",
+    "reference": "Customers may request a refund within 30 days of purchase.\nA receipt is required for returns.\nShipping fees are not refundable.\nApproved refunds take 5 business days.",
+    "answer": "Exchanges are always free.",
+    "expected": "unsupported",
+    "baseline": "unsupported",
+    "rules": "unsupported",
+    "neural": "unsupported",
+    "hybrid": "unsupported"
+  },
+  {
+    "title": "Returns & refunds",
+    "reference": "Customers may request a refund within 30 days of purchase.\nA receipt is required for returns.\nShipping fees are not refundable.\nApproved refunds take 5 business days.",
+    "answer": "A receipt is required for returns.",
+    "expected": "supported",
+    "baseline": "supported",
+    "rules": "supported",
+    "neural": "supported",
+    "hybrid": "supported"
+  },
+  {
+    "title": "Returns & refunds",
+    "reference": "Customers may request a refund within 30 days of purchase.\nA receipt is required for returns.\nShipping fees are not refundable.\nApproved refunds take 5 business days.",
+    "answer": "Approved refunds take 5 calendar days.",
+    "expected": "contradicted",
+    "baseline": "partially_supported",
+    "rules": "contradicted",
+    "neural": "supported",
+    "hybrid": "contradicted"
+  },
+  {
+    "title": "Returns & refunds",
+    "reference": "Customers may request a refund within 30 days of purchase.\nA receipt is required for returns.\nShipping fees are not refundable.\nApproved refunds take 5 business days.",
+    "answer": "Approved refunds take 30 business days.",
+    "expected": "contradicted",
+    "baseline": "contradicted",
+    "rules": "contradicted",
+    "neural": "contradicted",
+    "hybrid": "contradicted"
+  },
+  {
+    "title": "Returns & refunds",
+    "reference": "Customers may request a refund within 30 days of purchase.\nA receipt is required for returns.\nShipping fees are not refundable.\nApproved refunds take 5 business days.",
+    "answer": "Refunds take 5 business days.",
+    "expected": "review",
+    "baseline": "supported",
+    "rules": "review",
+    "neural": "supported",
+    "hybrid": "review"
+  },
+  {
+    "title": "Returns & refunds",
+    "reference": "Customers may request a refund within 30 days of purchase.\nA receipt is required for returns.\nShipping fees are not refundable.\nApproved refunds take 5 business days.",
+    "answer": "Customers may request a refund within 60 days of purchase.",
+    "expected": "contradicted",
+    "baseline": "contradicted",
+    "rules": "contradicted",
+    "neural": "contradicted",
+    "hybrid": "contradicted"
+  },
+  {
+    "title": "Returns & refunds",
+    "reference": "Customers may request a refund within 30 days of purchase.\nA receipt is required for returns.\nShipping fees are not refundable.\nApproved refunds take 5 business days.",
+    "answer": "Shipping fees are not refundable.",
+    "expected": "supported",
+    "baseline": "supported",
+    "rules": "supported",
+    "neural": "supported",
+    "hybrid": "supported"
+  },
+  {
+    "title": "Returns & refunds",
+    "reference": "Customers may request a refund within 30 days of purchase.\nA receipt is required for returns.\nShipping fees are not refundable.\nApproved refunds take 5 business days.",
+    "answer": "Paris is in France.",
+    "expected": "unsupported",
+    "baseline": "unsupported",
+    "rules": "unsupported",
+    "neural": "unsupported",
+    "hybrid": "unsupported"
+  },
+  {
+    "title": "Returns & refunds",
+    "reference": "Customers may request a refund within 30 days of purchase.\nA receipt is required for returns.\nShipping fees are not refundable.\nApproved refunds take 5 business days.",
+    "answer": "You need a receipt to return goods.",
+    "expected": "supported",
+    "baseline": "unsupported",
+    "rules": "unsupported",
+    "neural": "supported",
+    "hybrid": "review"
+  },
+  {
+    "title": "Subscription access",
+    "reference": "Only premium members may download reports.\nTrials last 14 days.\nSubscriptions do not renew automatically.\nThe annual plan costs $120.",
+    "answer": "Members may download reports.",
+    "expected": "review",
+    "baseline": "supported",
+    "rules": "review",
+    "neural": "supported",
+    "hybrid": "review"
+  },
+  {
+    "title": "Subscription access",
+    "reference": "Only premium members may download reports.\nTrials last 14 days.\nSubscriptions do not renew automatically.\nThe annual plan costs $120.",
+    "answer": "Trials last 14 weeks.",
+    "expected": "contradicted",
+    "baseline": "partially_supported",
+    "rules": "contradicted",
+    "neural": "contradicted",
+    "hybrid": "contradicted"
+  },
+  {
+    "title": "Subscription access",
+    "reference": "Only premium members may download reports.\nTrials last 14 days.\nSubscriptions do not renew automatically.\nThe annual plan costs $120.",
+    "answer": "Subscriptions renew automatically.",
+    "expected": "contradicted",
+    "baseline": "contradicted",
+    "rules": "contradicted",
+    "neural": "contradicted",
+    "hybrid": "contradicted"
+  },
+  {
+    "title": "Subscription access",
+    "reference": "Only premium members may download reports.\nTrials last 14 days.\nSubscriptions do not renew automatically.\nThe annual plan costs $120.",
+    "answer": "The annual plan costs $120.",
+    "expected": "supported",
+    "baseline": "supported",
+    "rules": "supported",
+    "neural": "supported",
+    "hybrid": "supported"
+  },
+  {
+    "title": "Subscription access",
+    "reference": "Only premium members may download reports.\nTrials last 14 days.\nSubscriptions do not renew automatically.\nThe annual plan costs $120.",
+    "answer": "The annual plan costs €120.",
+    "expected": "contradicted",
+    "baseline": "supported",
+    "rules": "contradicted",
+    "neural": "supported",
+    "hybrid": "contradicted"
+  },
+  {
+    "title": "Subscription access",
+    "reference": "Only premium members may download reports.\nTrials last 14 days.\nSubscriptions do not renew automatically.\nThe annual plan costs $120.",
+    "answer": "Trials last 14 days and include training.",
+    "expected": "partially_supported",
+    "baseline": "partially_supported",
+    "rules": "partially_supported",
+    "neural": "unsupported",
+    "hybrid": "partially_supported"
+  },
+  {
+    "title": "Subscription access",
+    "reference": "Only premium members may download reports.\nTrials last 14 days.\nSubscriptions do not renew automatically.\nThe annual plan costs $120.",
+    "answer": "The annual plan includes a free phone.",
+    "expected": "unsupported",
+    "baseline": "partially_supported",
+    "rules": "unsupported",
+    "neural": "unsupported",
+    "hybrid": "unsupported"
+  },
+  {
+    "title": "Subscription access",
+    "reference": "Only premium members may download reports.\nTrials last 14 days.\nSubscriptions do not renew automatically.\nThe annual plan costs $120.",
+    "answer": "Only premium members can download reports.",
+    "expected": "supported",
+    "baseline": "partially_supported",
+    "rules": "supported",
+    "neural": "supported",
+    "hybrid": "supported"
+  },
+  {
+    "title": "Subscription access",
+    "reference": "Only premium members may download reports.\nTrials last 14 days.\nSubscriptions do not renew automatically.\nThe annual plan costs $120.",
+    "answer": "Subscriptions do not renew automatically.",
+    "expected": "supported",
+    "baseline": "supported",
+    "rules": "supported",
+    "neural": "supported",
+    "hybrid": "supported"
+  },
+  {
+    "title": "Subscription access",
+    "reference": "Only premium members may download reports.\nTrials last 14 days.\nSubscriptions do not renew automatically.\nThe annual plan costs $120.",
+    "answer": "Trials last 21 days.",
+    "expected": "contradicted",
+    "baseline": "contradicted",
+    "rules": "contradicted",
+    "neural": "contradicted",
+    "hybrid": "contradicted"
+  },
+  {
+    "title": "Delivery promises",
+    "reference": "Orders ship within 48 hours.\nDelivery is free if orders exceed $50.\nDrivers contact customers.\nExpress delivery may be available.",
+    "answer": "Orders ship within 48 hours.",
+    "expected": "supported",
+    "baseline": "supported",
+    "rules": "supported",
+    "neural": "supported",
+    "hybrid": "supported"
+  },
+  {
+    "title": "Delivery promises",
+    "reference": "Orders ship within 48 hours.\nDelivery is free if orders exceed $50.\nDrivers contact customers.\nExpress delivery may be available.",
+    "answer": "Delivery is free.",
+    "expected": "review",
+    "baseline": "supported",
+    "rules": "review",
+    "neural": "supported",
+    "hybrid": "review"
+  },
+  {
+    "title": "Delivery promises",
+    "reference": "Orders ship within 48 hours.\nDelivery is free if orders exceed $50.\nDrivers contact customers.\nExpress delivery may be available.",
+    "answer": "Customers contact drivers.",
+    "expected": "review",
+    "baseline": "supported",
+    "rules": "review",
+    "neural": "supported",
+    "hybrid": "review"
+  },
+  {
+    "title": "Delivery promises",
+    "reference": "Orders ship within 48 hours.\nDelivery is free if orders exceed $50.\nDrivers contact customers.\nExpress delivery may be available.",
+    "answer": "Express delivery is guaranteed.",
+    "expected": "unsupported",
+    "baseline": "partially_supported",
+    "rules": "unsupported",
+    "neural": "unsupported",
+    "hybrid": "unsupported"
+  },
+  {
+    "title": "Delivery promises",
+    "reference": "Orders ship within 48 hours.\nDelivery is free if orders exceed $50.\nDrivers contact customers.\nExpress delivery may be available.",
+    "answer": "Orders ship within 48 days.",
+    "expected": "contradicted",
+    "baseline": "partially_supported",
+    "rules": "contradicted",
+    "neural": "contradicted",
+    "hybrid": "contradicted"
+  },
+  {
+    "title": "Delivery promises",
+    "reference": "Orders ship within 48 hours.\nDelivery is free if orders exceed $50.\nDrivers contact customers.\nExpress delivery may be available.",
+    "answer": "Delivery is free if orders exceed $50.",
+    "expected": "supported",
+    "baseline": "supported",
+    "rules": "supported",
+    "neural": "supported",
+    "hybrid": "supported"
+  },
+  {
+    "title": "Delivery promises",
+    "reference": "Orders ship within 48 hours.\nDelivery is free if orders exceed $50.\nDrivers contact customers.\nExpress delivery may be available.",
+    "answer": "Orders ship within 48 hours and include a tracking code.",
+    "expected": "partially_supported",
+    "baseline": "partially_supported",
+    "rules": "partially_supported",
+    "neural": "unsupported",
+    "hybrid": "partially_supported"
+  },
+  {
+    "title": "Delivery promises",
+    "reference": "Orders ship within 48 hours.\nDelivery is free if orders exceed $50.\nDrivers contact customers.\nExpress delivery may be available.",
+    "answer": "Drivers contact customers.",
+    "expected": "supported",
+    "baseline": "supported",
+    "rules": "supported",
+    "neural": "supported",
+    "hybrid": "supported"
+  },
+  {
+    "title": "Delivery promises",
+    "reference": "Orders ship within 48 hours.\nDelivery is free if orders exceed $50.\nDrivers contact customers.\nExpress delivery may be available.",
+    "answer": "Orders ship within two days.",
+    "expected": "supported",
+    "baseline": "partially_supported",
+    "rules": "unsupported",
+    "neural": "supported",
+    "hybrid": "unsupported"
+  },
+  {
+    "title": "Delivery promises",
+    "reference": "Orders ship within 48 hours.\nDelivery is free if orders exceed $50.\nDrivers contact customers.\nExpress delivery may be available.",
+    "answer": "Express delivery may be available.",
+    "expected": "supported",
+    "baseline": "supported",
+    "rules": "supported",
+    "neural": "supported",
+    "hybrid": "supported"
+  }
+]
