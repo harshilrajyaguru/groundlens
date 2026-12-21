@@ -64,7 +64,10 @@ function judge(claim, line) {
     }
     if (a.filter(number).length===1 && p.filter(number).length===1 &&
         !same(quantities(a),quantities(p))) {
-      const actual = quantities(p).join(' '), given = quantities(a).join(' ');
+      const describe = list => quantities(list).map(w =>
+        ['day','hour','week','month','year','minute'].includes(w) && Number(list.find(number))!==1 ? w+'s' : w
+      ).join(' ');
+      const actual = describe(p), given = describe(a);
       const ambiguous = ['up','least','between'].some(w=>p.includes(w)) ||
         (p.includes('business') && !a.includes('calendar') && !a.includes('business'));
       return [ambiguous?'review':'contradicted','Check the stated quantity. Policy says “'+actual+'”, answer says “'+given+'”.'];
